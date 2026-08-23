@@ -1,0 +1,555 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iconaty | مكتبة الأيقونات الاحترافية</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Iconaty، مكتبة أيقونات مجانية بصيغة SVG، ابحث وحمّل أيقوناتك المفضلة فوراً لمشاريعك البرمجية.">
+    <meta name="keywords" content="أيقونات, SVG icons, مكتبة أيقونات, مبرمجين, مصطفى ربيع, Iconaty, تصميم واجهات">
+    <meta name="author" content="مصطفى ربيع">
+
+    <!-- Favicon (أيقونة الموقع) -->
+    <link rel="icon" type="image/png" href="ايقون.png">
+
+    <!-- Tailwind CSS with custom fonts setup -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        mono: ['IBM Plex Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <style>
+        body { font-family: 'Tajawal', sans-serif; }
+        .glass { background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        section { display: none; }
+        section.active { display: block; }
+    </style>
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          tajawal: ['Tajawal', 'sans-serif'],
+          mono: ['IBM Plex Mono', 'monospace'],
+        },
+        colors: {
+          ink: '#050810',
+          panel: '#0b1120',
+          neon: '#00e5ff',
+          neon2: '#3b82f6',
+          neon3: '#7c3aed',
+        },
+        boxShadow: {
+          glow: '0 0 25px rgba(0,229,255,0.25)',
+          glowStrong: '0 0 45px rgba(0,229,255,0.45)',
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background-color: #050810;
+    color: #e6ecff;
+    overflow-x: hidden;
+  }
+
+  /* Ambient background */
+  .bg-aurora {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(60% 45% at 15% 10%, rgba(0,229,255,0.16), transparent 60%),
+      radial-gradient(50% 40% at 85% 15%, rgba(124,58,237,0.18), transparent 60%),
+      radial-gradient(70% 55% at 50% 100%, rgba(59,130,246,0.14), transparent 60%),
+      #050810;
+  }
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, black, transparent 80%);
+  }
+
+  .glass {
+    background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .glass-strong {
+    background: rgba(9,14,28,0.7);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(0,229,255,0.14);
+  }
+
+  .text-gradient {
+    background: linear-gradient(90deg, #00e5ff, #3b82f6 55%, #7c3aed);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .nav-link {
+    position: relative;
+    transition: color .25s ease;
+  }
+  .nav-link.active { color: #00e5ff; }
+  .nav-link.active::after {
+    content: '';
+    position: absolute;
+    right: 8%; left: 8%;
+    bottom: -6px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #00e5ff, #7c3aed);
+    box-shadow: 0 0 10px #00e5ff;
+  }
+
+  .icon-card {
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  }
+  .icon-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0,229,255,0.45);
+    box-shadow: 0 8px 30px -8px rgba(0,229,255,0.35);
+  }
+  .icon-card:active { transform: translateY(-1px) scale(0.97); }
+
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #050810; }
+  ::-webkit-scrollbar-thumb { background: #16233f; border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: #1f3157; }
+
+  .section-view { display: none; }
+  .section-view.active { display: block; animation: fadeUp .45s ease both; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .toast {
+    transition: transform .35s cubic-bezier(.2,.9,.3,1.2), opacity .35s ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+
+  input:focus, button:focus-visible, a:focus-visible {
+    outline: 2px solid #00e5ff;
+    outline-offset: 2px;
+  }
+</style>
+</head>
+
+<body class="min-h-screen">
+<div class="bg-aurora"></div>
+<div class="bg-grid"></div>
+
+<!-- ============ NAVBAR ============ -->
+<header class="sticky top-0 z-40">
+  <div class="glass-strong border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+
+      <button data-nav="home" class="nav-trigger flex items-center gap-2 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-neon to-neon3 flex items-center justify-center shadow-glow">
+          <i data-lucide="hexagon" class="w-5 h-5 text-ink" stroke-width="2.5"></i>
+        </div>
+        <span class="text-xl font-black tracking-tight">Icon<span class="text-gradient">aty</span></span>
+      </button>
+
+      <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-slate-300">
+        <button data-nav="home" class="nav-trigger nav-link active">الرئيسية</button>
+        <button data-nav="about" class="nav-trigger nav-link">عن أيقونتي</button>
+        <button data-nav="developer" class="nav-trigger nav-link">المطوّر</button>
+        <button data-nav="privacy" class="nav-trigger nav-link">سياسة الخصوصية</button>
+      </nav>
+
+      <button id="menuBtn" class="md:hidden p-2 rounded-lg glass">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- mobile menu -->
+    <div id="mobileMenu" class="md:hidden hidden px-4 pb-4 flex flex-col gap-1 text-sm font-medium text-slate-300">
+      <button data-nav="home" class="nav-trigger text-right py-2 px-3 rounded-lg hover:bg-white/5">الرئيسية</button>
+      <button data-nav="about" class="nav-trigger text-right py-2 px-3 rounded-lg hover:bg-white/5">عن أيقونتي</button>
+      <button data-nav="developer" class="nav-trigger text-right py-2 px-3 rounded-lg hover:bg-white/5">المطوّر</button>
+      <button data-nav="privacy" class="nav-trigger text-right py-2 px-3 rounded-lg hover:bg-white/5">سياسة الخصوصية</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ AD PLACEHOLDER (TOP) ============ -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 mt-4">
+  <div class="glass rounded-2xl border-dashed border-2 border-white/10 py-3 px-4 text-center text-xs sm:text-sm text-slate-500 font-mono">
+    <!-- ADSTERRA AD PLACEHOLDER — ضع كود إعلان Adsterra هنا -->
+    <!-- <script type="text/javascript" src="//example-adsterra-script-url.js"></script> -->
+    مساحة إعلانية — Adsterra Ad Placeholder (728x90)
+  </div>
+</div>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+
+  <!-- ============ HOME SECTION ============ -->
+  <section id="view-home" class="section-view active">
+
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-xs text-neon font-mono mb-4">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+        أيقونات SVG جاهزة للتحميل مجاناً
+      </span>
+      <h1 class="text-4xl sm:text-5xl font-black leading-tight mb-3">
+        ابحث، اختر، <span class="text-gradient">حمّل</span>
+      </h1>
+      <p class="text-slate-400 text-base sm:text-lg">
+        مكتبة أيقونات عربية أنيقة مبنية على Lucide — اضغط على أي أيقونة لتنزيلها كملف SVG حقيقي فوراً.
+      </p>
+    </div>
+
+    <!-- Search -->
+    <div class="max-w-xl mx-auto mb-8 relative">
+      <i data-lucide="search" class="w-5 h-5 absolute top-1/2 -translate-y-1/2 right-4 text-slate-500"></i>
+      <input id="searchInput" type="text" placeholder="ابحث عن أيقونة... مثال: home, heart, star"
+        class="w-full glass rounded-2xl py-3.5 pr-12 pl-4 text-sm sm:text-base placeholder:text-slate-500 focus:shadow-glow transition-shadow" />
+      <span id="resultsCount" class="absolute left-4 top-1/2 -translate-y-1/2 text-xs text-slate-500 font-mono"></span>
+    </div>
+
+    <!-- Grid -->
+    <div id="iconGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3 sm:gap-4"></div>
+
+    <p id="emptyState" class="hidden text-center text-slate-500 py-16">
+      <i data-lucide="search-x" class="w-10 h-10 mx-auto mb-3 text-slate-600"></i>
+      لا توجد نتائج مطابقة لبحثك.
+    </p>
+  </section>
+
+  <!-- ============ ABOUT SECTION ============ -->
+  <section id="view-about" class="section-view">
+    <div class="max-w-3xl mx-auto glass rounded-3xl p-8 sm:p-12">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-neon2 to-neon3 flex items-center justify-center shadow-glow">
+          <i data-lucide="info" class="w-5 h-5 text-white"></i>
+        </div>
+        <h2 class="text-3xl font-black">عن <span class="text-gradient">أيقونتي</span></h2>
+      </div>
+      <div class="space-y-4 text-slate-300 leading-relaxed">
+        <p>Iconaty هو موقع عربي بسيط يهدف إلى تسهيل الوصول إلى أيقونات SVG عالية الجودة لمصممي الواجهات والمطورين، دون الحاجة لتسجيل حساب أو دفع اشتراك.</p>
+        <p>كل أيقونة في المكتبة قابلة للتحميل كملف SVG حقيقي بضغطة واحدة، جاهزة للاستخدام مباشرة في تصاميمك ومشاريعك البرمجية.</p>
+        <p>الموقع مبني بالكامل كتطبيق صفحة واحدة (SPA) بدون أي خادم خلفي (Backend)، مما يجعله سريعاً وخفيفاً وقابلاً للاستضافة على أي منصة استضافة ثابتة.</p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 mt-8">
+        <div class="glass rounded-2xl p-4 text-center">
+          <i data-lucide="zap" class="w-5 h-5 mx-auto mb-2 text-neon"></i>
+          <p class="text-xs text-slate-400">سريع وخفيف</p>
+        </div>
+        <div class="glass rounded-2xl p-4 text-center">
+          <i data-lucide="download" class="w-5 h-5 mx-auto mb-2 text-neon2"></i>
+          <p class="text-xs text-slate-400">تحميل فوري</p>
+        </div>
+        <div class="glass rounded-2xl p-4 text-center">
+          <i data-lucide="lock" class="w-5 h-5 mx-auto mb-2 text-neon3"></i>
+          <p class="text-xs text-slate-400">بدون تسجيل</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DEVELOPER SECTION ============ -->
+  <section id="view-developer" class="section-view">
+    <div class="max-w-3xl mx-auto glass rounded-3xl p-8 sm:p-12 text-center">
+      <div class="w-24 h-24 rounded-full mx-auto mb-5 bg-gradient-to-br from-neon via-neon2 to-neon3 flex items-center justify-center shadow-glowStrong">
+        <i data-lucide="code-2" class="w-11 h-11 text-white"></i>
+      </div>
+      <h2 class="text-3xl font-black mb-1">مصطفى ربيع</h2>
+      <p class="text-neon font-medium mb-6">Full-Stack Developer</p>
+
+      <p class="text-slate-400 max-w-md mx-auto mb-8 leading-relaxed">
+        مطور برمجيات متكامل (Full-Stack)، مسؤول عن تصميم وتطوير وصيانة موقع Iconaty بالكامل.
+      </p>
+
+      <div class="inline-flex items-center gap-3 glass rounded-2xl px-6 py-4">
+        <div class="w-10 h-10 rounded-xl bg-neon/10 flex items-center justify-center">
+          <i data-lucide="headset" class="w-5 h-5 text-neon"></i>
+        </div>
+        <div class="text-right">
+          <p class="text-xs text-slate-500">الدعم الفني</p>
+          <p dir="ltr" class="font-mono font-bold tracking-wider text-lg">01112918241</p>
+        </div>
+      </div>
+
+      <div class="flex justify-center gap-3 mt-8">
+        <a href="tel:01112918241" class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-neon to-neon2 text-ink font-bold text-sm shadow-glow hover:shadow-glowStrong transition-shadow">
+          <i data-lucide="phone" class="w-4 h-4"></i>
+          اتصل بنا
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRIVACY SECTION ============ -->
+  <section id="view-privacy" class="section-view">
+    <div class="max-w-3xl mx-auto glass rounded-3xl p-8 sm:p-12">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-slate-600 to-slate-800 flex items-center justify-center">
+          <i data-lucide="shield-check" class="w-5 h-5 text-neon"></i>
+        </div>
+        <h2 class="text-3xl font-black">سياسة الخصوصية</h2>
+      </div>
+
+      <div class="space-y-5 text-slate-300 leading-relaxed text-sm sm:text-base">
+        <p>نحن في Iconaty نحترم خصوصية زوارنا. هذا الموقع لا يقوم بجمع أي بيانات شخصية حساسة، ولا يتطلب تسجيل حساب لاستخدام خدماته.</p>
+
+        <div>
+          <h3 class="font-bold text-white mb-1">١. البيانات التي قد يتم جمعها</h3>
+          <p>قد تُستخدم ملفات تعريف الارتباط (Cookies) من قبل شبكات الإعلانات الخارجية (مثل Adsterra) لعرض إعلانات مناسبة، ولا يتحكم موقعنا في هذه البيانات بشكل مباشر.</p>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-white mb-1">٢. الإعلانات</h3>
+          <p>يعرض الموقع إعلانات من شركاء خارجيين. قد تستخدم هذه الشركات تقنيات تتبع لتحسين استهداف الإعلانات وفقاً لسياساتها الخاصة.</p>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-white mb-1">٣. الملفات التي يتم تحميلها</h3>
+          <p>عند تحميل أي أيقونة، يتم إنشاء الملف مباشرة داخل متصفحك دون إرسال أي بيانات إلى خوادم خارجية.</p>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-white mb-1">٤. التواصل</h3>
+          <p>لأي استفسار يخص الخصوصية، يمكنك التواصل مع فريق الدعم الفني عبر الرقم الموضح في صفحة "المطوّر".</p>
+        </div>
+
+        <p class="text-slate-500 text-xs pt-2">آخر تحديث: 2026</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="border-t border-white/5 mt-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+    <p>© 2026 Iconaty — جميع الحقوق محفوظة</p>
+    <p>تطوير <span class="text-neon">مصطفى ربيع</span></p>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div id="toast" class="toast fixed bottom-6 right-6 z-50 opacity-0 translate-y-4 pointer-events-none">
+  <div class="glass-strong rounded-2xl px-5 py-3 flex items-center gap-3 shadow-glow">
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-neon"></i>
+    <span id="toastText" class="text-sm font-medium">تم التحميل بنجاح</span>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   ICONATY — SPA LOGIC (Navigation, Search, SVG Download)
+   ========================================================= */
+
+// ---------- Icon dataset (Lucide icon names) ----------
+const ICON_NAMES = [
+  "home","search","heart","star","user","users","settings","bell","mail","message-circle",
+  "message-square","phone","phone-call","calendar","clock","map-pin","map","navigation",
+  "compass","globe","wifi","bluetooth","battery","battery-charging","camera","image",
+  "video","music","mic","mic-off","volume-2","volume-x","play","pause","stop-circle",
+  "skip-forward","skip-back","shuffle","repeat","download","upload","share-2","link",
+  "link-2","paperclip","folder","folder-open","file","file-text","clipboard","copy",
+  "scissors","edit","edit-2","edit-3","trash","trash-2","save","printer","archive",
+  "inbox","send","reply","forward","bookmark","tag","tags","flag","shopping-cart",
+  "shopping-bag","credit-card","dollar-sign","gift","package","truck","box","layers",
+  "grid","list","layout","layout-grid","sidebar","columns","align-left","align-center",
+  "align-right","align-justify","bold","italic","underline","type","hash","at-sign",
+  "code","code-2","terminal","command","cpu","hard-drive","server","database","cloud",
+  "cloud-download","cloud-upload","cloud-rain","cloud-snow","sun","moon","sunrise",
+  "sunset","wind","umbrella","thermometer","droplet","flame","zap","zap-off","activity",
+  "trending-up","trending-down","bar-chart","bar-chart-2","pie-chart","target","award",
+  "trophy","medal","gem","crown","shield","shield-check","shield-alert","lock","unlock",
+  "key","eye","eye-off","fingerprint","scan","qr-code","smartphone","tablet","monitor",
+  "laptop","tv","watch","headphones","speaker","gamepad-2","joystick","dice-5","puzzle",
+  "book","book-open","book-marked","bookmark-plus","graduation-cap","school","library",
+  "newspaper","rss","radio","tv-2","film","clapperboard","aperture","palette","brush",
+  "pen-tool","pencil","ruler","compass-icon","triangle","square","circle","hexagon",
+  "octagon","star-half","plus","minus","x","check","check-circle-2","x-circle",
+  "alert-circle","alert-triangle","info","help-circle","refresh-cw","refresh-ccw",
+  "rotate-cw","rotate-ccw","maximize","minimize","move","crop","filter","sliders",
+  "toggle-left","toggle-right","chevron-up","chevron-down","chevron-left","chevron-right",
+  "arrow-up","arrow-down","arrow-left","arrow-right","arrow-up-right","corner-up-left",
+  "log-in","log-out","user-plus","user-minus","user-check","user-x","users-2",
+  "building","building-2","home-icon","warehouse","factory","landmark","hotel","store",
+  "car","bus","train","plane","plane-takeoff","bike","fuel","parking-circle",
+  "map-pinned","anchor","ship","rocket","satellite","telescope","microscope","atom",
+  "dna","pill","syringe","stethoscope","cross","heart-pulse","brain","bone","apple",
+  "coffee","pizza","cake","cookie","utensils","utensils-crossed","chef-hat","wine",
+  "beer","salad","egg","fish","carrot","banana","cherry","leaf","flower-2","tree-pine",
+  "sprout","recycle","trash-2-icon","paw-print","cat","dog","bird","bug","fish-icon",
+  "sparkles","star-icon","wand-2","gift-icon","party-popper","balloon","candy",
+  "thermometer-sun","snowflake","droplets","waves","mountain","mountain-snow","tent",
+  "flashlight","battery-full","plug","plug-2","power","lightbulb","lamp","key-round",
+  "door-open","door-closed","bed","sofa","armchair","bath","shower-head","washing-machine",
+  "fan","air-vent","thermometer-icon","construction","hammer","wrench","screwdriver",
+  "toolbox","hard-hat","cone","traffic-cone","ruler-icon","calculator","clipboard-check",
+  "clipboard-list","file-check","file-plus","file-minus","file-x","folder-plus",
+  "folder-minus","git-branch","git-commit","git-merge","git-pull-request","github",
+  "gitlab","chrome","apple-icon","windows","framer","figma","slack","twitch",
+  "youtube","instagram","facebook","twitter","linkedin","dribbble","codepen",
+];
+
+// de-dup, and filter to only names that lucide actually recognizes at runtime
+function getValidIconNames() {
+  const known = window.lucide && window.lucide.icons ? Object.keys(window.lucide.icons) : [];
+  const knownSet = new Set(known);
+  const unique = [...new Set(ICON_NAMES)];
+  const valid = unique.filter(n => knownSet.has(n));
+  // fallback: if lucide.icons isn't exposed in this build, just trust our curated list
+  return valid.length > 20 ? valid : unique;
+}
+
+let ALL_ICONS = [];
+
+// ---------- Navigation (SPA show/hide) ----------
+const views = ["home", "about", "developer", "privacy"];
+
+function goToView(name) {
+  views.forEach(v => {
+    document.getElementById(`view-${v}`).classList.toggle("active", v === name);
+  });
+  document.querySelectorAll(".nav-link").forEach(link => {
+    link.classList.toggle("active", link.dataset.nav === name);
+  });
+  document.getElementById("mobileMenu").classList.add("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll(".nav-trigger").forEach(btn => {
+  btn.addEventListener("click", () => goToView(btn.dataset.nav));
+});
+
+document.getElementById("menuBtn").addEventListener("click", () => {
+  document.getElementById("mobileMenu").classList.toggle("hidden");
+});
+
+// ---------- Icon grid rendering ----------
+const gridEl = document.getElementById("iconGrid");
+const emptyStateEl = document.getElementById("emptyState");
+const resultsCountEl = document.getElementById("resultsCount");
+
+function renderGrid(filter = "") {
+  const query = filter.trim().toLowerCase();
+  const filtered = query
+    ? ALL_ICONS.filter(name => name.toLowerCase().includes(query))
+    : ALL_ICONS;
+
+  gridEl.innerHTML = "";
+
+  if (filtered.length === 0) {
+    emptyStateEl.classList.remove("hidden");
+    resultsCountEl.textContent = "";
+    return;
+  }
+  emptyStateEl.classList.add("hidden");
+  resultsCountEl.textContent = `${filtered.length} أيقونة`;
+
+  const frag = document.createDocumentFragment();
+  filtered.forEach(name => {
+    const card = document.createElement("button");
+    card.className = "icon-card glass rounded-2xl flex flex-col items-center justify-center gap-2 py-4 px-2 group";
+    card.setAttribute("data-icon-name", name);
+    card.setAttribute("aria-label", `تحميل أيقونة ${name}`);
+    card.innerHTML = `
+      <i data-lucide="${name}" class="w-6 h-6 text-slate-300 group-hover:text-neon transition-colors"></i>
+      <span class="text-[10px] text-slate-500 group-hover:text-slate-300 truncate w-full text-center font-mono">${name}</span>
+    `;
+    card.addEventListener("click", () => downloadIconSVG(name, card));
+    frag.appendChild(card);
+  });
+  gridEl.appendChild(frag);
+  lucide.createIcons();
+}
+
+// ---------- Search ----------
+const searchInput = document.getElementById("searchInput");
+searchInput.addEventListener("input", (e) => renderGrid(e.target.value));
+
+// ---------- SVG Download (real .svg file) ----------
+function downloadIconSVG(name, cardEl) {
+  const svgNode = cardEl.querySelector("svg");
+  if (!svgNode) return;
+
+  // Clone and enrich the SVG so it's a fully valid standalone file
+  const clone = svgNode.cloneNode(true);
+  clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  clone.setAttribute("width", "64");
+  clone.setAttribute("height", "64");
+  clone.setAttribute("stroke", "#00e5ff");
+  clone.removeAttribute("class");
+
+  const svgString = '<?xml version="1.0" encoding="UTF-8"?>\n' + clone.outerHTML;
+  const blob = new Blob([svgString], { type: "image/svg+xml;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `iconaty-${name}.svg`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+
+  showToast(`تم تحميل "${name}.svg"`);
+}
+
+// ---------- Toast ----------
+let toastTimeout;
+function showToast(message) {
+  const toastEl = document.getElementById("toast");
+  document.getElementById("toastText").textContent = message;
+  toastEl.classList.remove("opacity-0", "translate-y-4");
+  toastEl.classList.add("opacity-100", "translate-y-0");
+
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => {
+    toastEl.classList.add("opacity-0", "translate-y-4");
+    toastEl.classList.remove("opacity-100", "translate-y-0");
+  }, 2200);
+}
+
+// ---------- Init ----------
+window.addEventListener("DOMContentLoaded", () => {
+  lucide.createIcons();
+  ALL_ICONS = getValidIconNames();
+  renderGrid();
+});
+</script>
+</body>
+</html>
